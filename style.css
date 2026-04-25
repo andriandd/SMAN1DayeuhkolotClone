@@ -1,0 +1,705 @@
+/* ========== RESET & GLOBAL ========== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #1e2a3e;
+    background: #f8fafc;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========== HEADER & NAVIGASI (WARNA BIRU) ========== */
+header {
+    background: #0a2b3e; /* Warna Navy SMANDAY */
+    position: fixed;     /* Paksa navbar tetap di posisi layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;       /* Pastikan navbar berada di atas konten lain */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px 24px;
+}
+
+/* ========== LOGO DENGAN GAMBAR ========== */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 70px;          /* Sesuaikan ukuran logo */
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.logo-text p {
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+/* Hapus atau sesuaikan style .logo h1 dan .logo p yang lama jika bentrok */
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: #90caf9;
+    border-bottom-color: #3b82f6;
+    transform: translateY(-2px);
+}
+
+/* TOMBOL LOGIN - DIPERBAIKI AGAR KELIATAN */
+.login-btn {
+    background: white;
+    border: none;
+    color: #0f4c5f;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.login-btn:hover {
+    background: #3b82f6;
+    color: white;
+    transform: scale(1.02);
+}
+
+.hamburger {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ========== HERO SECTION DENGAN BACKGROUND IMAGE & OVERLAY ========== */
+.hero {
+    position: relative;
+    background-image: url('images/gedung\ smanday.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    
+    /* FIX: Pakai 100vh agar full layar tanpa sisa putih */
+    min-height: 100vh; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    isolation: isolate;
+}
+
+
+/* Overlay gelap agar tulisan terbaca */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+.hero .container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.highlight {
+    color: #ffaa33; /* Warna oren yang sama persis dengan tombol  */
+    font-weight: bold; /* Biar tulisannya lebih menonjol */
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    position: relative;
+}
+
+.btn-primary {
+    background: #ffaa33;
+    color: #1e2a3e;
+    padding: 12px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.2s;
+    position: relative;
+}
+
+.btn-primary:hover {
+    background: #ffcc66;
+    transform: translateY(-2px);
+}
+
+/* ========== SECTION TITLE ========== */
+section {
+    padding: 100px 0;
+    /* Tambahkan margin bawah agar section berikutnya tidak langsung muncul */
+    margin-bottom: 50px; 
+    background-color: #ffffff;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px; /* Jarak dari judul+underline ke konten di bawahnya */
+}
+
+.section-title h2 {
+    color: #0a2b3e;
+    font-size: 2rem;
+    margin-bottom: 0 !important; /* Paksa margin bawah jadi nol */
+    padding-bottom: 0 !important; /* Paksa padding bawah jadi nol */
+}
+
+.underline {
+    width: 60px;
+    height: 4px;
+    background: #ffaa33;
+    margin: 5px auto 0 auto; /* Hanya kasih jarak 5px dari tulisan di atasnya */
+    border-radius: 2px;
+}
+
+/* ========== PROFIL ========== */
+.profil {
+    /* Tambahin padding atas biar gak mepet sama Beranda */
+    padding: 100px 0 60px 0; 
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profil-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Bagi dua kolom */
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.profil-image {
+    position: relative;
+}
+
+.profil-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 20px 20px 0px #ffd966; /* Aksen kotak kuning di belakang foto */
+}
+
+.profil-description h3 {
+    font-size: 1.8rem;
+    color: #0a2b3e;
+    margin-bottom: 20px;
+}
+
+.visi-misi-box {
+    margin-top: 25px;
+    display: grid;
+    gap: 20px;
+}
+
+.visi-misi-box .item h4 {
+    color: #0f4c5f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Statistik Style Baru */
+.profil-stats-new {
+    display: flex;
+    justify-content: space-around;
+    background: #0a2b3e;
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-item i {
+    font-size: 2.5rem;
+    color: #ffd966;
+}
+
+.stat-item h4 {
+    font-size: 1.5rem;
+}
+
+/* Responsif buat HP */
+@media (max-width: 768px) {
+    .profil-container {
+        grid-template-columns: 1fr;
+    }
+    .profil-stats-new {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+/* ========== Container Berita ========== */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px; /* Jarak dari judul+underline ke konten di bawahnya */
+}
+
+.section-title h2 {
+    color: #0a2b3e;
+    font-size: 2rem;
+    margin-bottom: 0 !important; /* Paksa margin bawah jadi nol */
+    padding-bottom: 0 !important; /* Paksa padding bawah jadi nol */
+}
+
+.underline {
+    width: 60px;
+    height: 4px;
+    background: #ffaa33;
+    margin: 5px auto 0 auto; /* Hanya kasih jarak 5px dari tulisan di atasnya */
+    border-radius: 2px;
+}
+
+.berita-grid {
+    display: grid;
+    /* Ini kuncinya: 3 kolom sama rata */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.berita-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+     /* Tambahkan padding untuk memberikan ruang di dalam kartu */
+     padding: 0;
+}
+
+.berita-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.berita-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.berita-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #0a2b3e;
+}
+
+.berita-info p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.btn-selengkapnya {
+    text-align: center;
+    background: #0a2b3e;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-selengkapnya:hover {
+    background: #1b6b87;
+}
+
+/* Biar Responsif di HP */
+@media (max-width: 992px) {
+    .berita-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
+    }
+}
+
+@media (max-width: 600px) {
+    .berita-grid {
+        grid-template-columns: 1fr; /* 1 kolom di HP */
+    }
+}
+
+/* ========== FASILITAS SEKOLAH ========== */
+.fasilitas {
+    padding: 100px 0 60px 0; 
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fasilitas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.fasilitas-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
+}
+
+.fasilitas-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid #ffaa33; /* Warna aksen kuning lu */
+}
+
+.fasilitas-card i {
+    font-size: 3rem;
+    color: #0a2b3e; /* Warna biru navy lu */
+    margin-bottom: 20px;
+}
+
+.fasilitas-card h3 {
+    margin-bottom: 15px;
+    color: #0f4c5f;
+}
+
+.fasilitas-card p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .fasilitas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========== KONTAK ========== */
+.kontak {
+    padding: 70px 0;
+    background: #f1f5f9;
+}
+
+.kontak-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: stretch; /* ← ini penting: membuat kedua kolom setinggi mungkin */
+}
+
+.kontak-info {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertikal tengah jika lebih pendek */
+}
+
+.kontak-info p {
+    margin: 16px 0;
+    font-size: 1rem;
+}
+
+.kontak-info i {
+    width: 32px;
+    color: #0f4c5f;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 20px;
+    font-size: 1.8rem;
+    color: #0f4c5f;
+    transition: 0.2s;
+}
+
+.social-icons a:hover {
+    color: #ffaa33;
+}
+
+.map-wrapper {
+    flex: 1;
+    min-width: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    align-self: center;
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: #0a2b3e;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 28px;
+}
+
+/* ========== MODAL LOGIN ========== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 32px;
+    position: relative;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 24px;
+    top: 16px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.close-modal:hover {
+    color: #c0392b;
+}
+
+.modal-content h2 {
+    margin-bottom: 24px;
+    color: #0f4c5f;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 40px;
+    font-size: 1rem;
+}
+
+.btn-login-submit {
+    width: 100%;
+    background: #0f4c5f;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-login-submit:hover {
+    background: #1b6b87;
+}
+
+.demo-info {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-top: 16px;
+    color: #64748b;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .hamburger {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #0f4c5f;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 24px;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .login-btn {
+        margin-left: 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.6rem;
+    }
+    
+    .program-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .galeri-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .stat-card h3 {
+        font-size: 1.4rem;
+    }
+    
+    .profil-stats {
+        flex-direction: column;
+    }
+}
